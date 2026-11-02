@@ -92,11 +92,7 @@ class GenCorpChatWSGI:
         if not isinstance(payload, Mapping):
             return self._respond(start_response, 422, {"error": "MIND_CHAT_REQUEST_INVALID"})
 
-        request_context = {
-            key: value
-            for key, value in environ.items()
-            if isinstance(key, str) and key.startswith("HTTP_")
-        }
+        request_context = _transport_context(environ)
         try:
             result = self._endpoint.handle(
                 payload,
@@ -157,6 +153,18 @@ def _read_body(environ: Mapping[str, Any]) -> bytes | None:
     if not isinstance(body, bytes) or len(body) != length or len(body) > _MAX_BODY_BYTES:
         return None
     return body
+
+
+def _transport_context(environ: Mapping[str, Any]) -> dict[str, Any]:
+    context: dict[str, Any] = {}
+    for key, value in environ.items():
+        if not isinstance(key, str) or not key.startswith("HTTP_"):
+            continue
+        context[key] = value
+        normalized = key[5:].lower()
+        if normalized and normalized not in context:
+            context[normalized] = value
+    return context
 
 
 def _validated_result(value: object) -> tuple[int, dict[str, Any]]:

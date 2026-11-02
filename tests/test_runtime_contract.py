@@ -73,6 +73,26 @@ def test_valid_request_reaches_injected_endpoint_with_transport_context():
     assert endpoint.calls[0][2] == "req-9"
 
 
+def test_transport_headers_are_available_in_normalized_auth_context():
+    endpoint = Endpoint()
+    app = GenCorpChatWSGI(endpoint)
+
+    _call(
+        app,
+        headers={
+            "HTTP_X_REQUEST_ID": "req-10",
+            "HTTP_TENANT_HINT": "tenant-a",
+            "HTTP_AUTHORIZATION": "Bearer opaque",
+            "CONTENT_TYPE": "application/json",
+        },
+    )
+
+    context = endpoint.calls[0][1]
+    assert context["tenant_hint"] == "tenant-a"
+    assert context["authorization"] == "Bearer opaque"
+    assert context["HTTP_TENANT_HINT"] == "tenant-a"
+
+
 @pytest.mark.parametrize("method,path", [("GET", "/api/mind-chat"), ("POST", "/other")])
 def test_wrong_method_or_path_fails_before_endpoint(method, path):
     endpoint = Endpoint()
