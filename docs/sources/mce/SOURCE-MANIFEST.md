@@ -1,5 +1,7 @@
 # Manifesto de proveniência das fontes MCE
 
+Este manifesto registra referência documental, não uma dependência de runtime do GenCorpChat. O MCE, seu Event Fabric, RabbitMQ e Redis não fazem parte da arquitetura de execução prevista neste projeto.
+
 **Captura:** 2026-11-02
 **Repositório de origem:** Mind Cortex Ecosystem
 **SHA observado:** `a77ae291ffc50c64665cd56f32418b137a63d2e6`

@@ -5,6 +5,7 @@
 - Git.
 - Acesso local ao repositório após o clone.
 - Nenhum runtime, banco, provedor de modelo ou credencial é necessário para o primeiro commit.
+- O checkout do MCE não é necessário para consultar, construir ou executar o GenCorpChat; as fontes MCE já capturadas são referência documental local.
 
 ## First read
 
@@ -25,7 +26,7 @@ A verificação de integridade das fontes e os hashes esperados estão no manife
 
 ## Database and runtime
 
-Não aplicável ao primeiro commit. Não criar `.env`, banco, servidor ou configuração de provedor para consultar esta documentação.
+Não aplicável ao primeiro commit. Não criar `.env`, banco, servidor ou configuração de provedor para consultar esta documentação. A implementação futura deverá integrar somente GenCore, GenLLMGwy e GenAKLmm; não configurar o Event Fabric, RabbitMQ ou Redis do MCE.
 
 ## Agents
 

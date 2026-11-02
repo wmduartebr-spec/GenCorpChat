@@ -2,7 +2,7 @@
 
 ## Estado atual
 
-O repositório não possui código nem arquitetura executável. A arquitetura registrada neste primeiro commit é a organização da especificação e a relação de proveniência entre o GenCorpChat e o MCE.
+O repositório não possui código nem arquitetura executável. A arquitetura alvo registrada neste primeiro commit é a organização da especificação e a fronteira do GenCorpChat com os três módulos Gen previstos. O MCE aparece somente como fonte documental histórica.
 
 ## Mapa de diretórios
 
@@ -22,27 +22,43 @@ docs/setup.md                      contexto, versões e evidências
 
 ## Fronteiras
 
-- **Fonte MCE:** preserva o texto original e as decisões registradas.
-- **Especificação GenCorpChat:** organiza a leitura e explicita o que é derivação para o novo produto.
-- **Implementação futura:** ainda inexistente; deverá respeitar os contratos e fronteiras que forem aprovados.
+- **GenCorpChat:** agente e superfície de conversação corporativa; implementação ainda inexistente.
+- **GenCore:** dependência direta prevista para os contratos de núcleo, identidade, tenancy, autorização e efeitos governados.
+- **GenLLMGwy:** dependência direta prevista para inferência, seleção/roteamento de modelos e limites operacionais.
+- **GenAKLmm:** dependência direta prevista para memória corporativa, recuperação contextual e proveniência.
+- **Fontes MCE:** cópias integrais para referência de produto e decisões; não são código, biblioteca, serviço ou dependência de runtime.
+
+## Arquitetura alvo
+
+```text
+GenCorpChat
+    │
+    ├── GenCore    núcleo, identidade, tenancy, autorização e efeitos governados
+    ├── GenLLMGwy  inferência, modelos e roteamento governado
+    └── GenAKLmm   memória corporativa, recuperação e proveniência
+```
+
+Os contratos, protocolos e formas de autenticação entre esses módulos ainda não foram implementados nem validados neste repositório.
+
+O GenCorpChat não depende diretamente do MCE, do Event Fabric, RabbitMQ, Redis ou de qualquer outro componente do MCE. Se uma necessidade assíncrona surgir, ela deverá ser atendida por um contrato aprovado de um módulo Gen, e não pela adoção implícita do barramento legado.
 
 ## Fluxo documental
 
 ```text
-MCE local observado
+MCE local observado (somente referência)
         ↓ cópia integral verificável
 docs/sources/mce/
         ↓ índice e rastreabilidade
 docs/specs/gencorpchat.md
-        ↓ aprovação e plano posterior
-implementação do GenCorpChat (fora do escopo deste commit)
+        ↓ aprovação e contratos dos módulos Gen
+implementação futura do GenCorpChat (fora do escopo deste commit)
 ```
 
 ## Decisões registradas
 
 - A cópia integral foi escolhida para preservar semântica e proveniência.
 - Foram incluídas quatro fontes com menção direta ao Chat Corporativo e sete ADRs referenciados pela arquitetura.
-- O MCE permanece como origem; este repositório não reivindica ser a fonte canônica do MCE.
+- O MCE permanece como origem documental; este repositório não reivindica ser a fonte canônica do MCE nem depende dele para build ou runtime.
 
 ## Maintenance
 

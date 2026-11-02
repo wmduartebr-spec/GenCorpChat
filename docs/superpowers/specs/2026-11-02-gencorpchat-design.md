@@ -5,11 +5,12 @@
 
 ## Intent
 
-Criar um repositório próprio para construir o agente GenCorpChat, iniciando pela especificação integral já existente no Mind Cortex Ecosystem.
+Criar um repositório próprio e autônomo para construir o agente GenCorpChat, usando a especificação integral existente no Mind Cortex Ecosystem apenas como referência documental.
 
 ## Goals
 
 - preservar fontes MCE sem reescrita;
+- manter o runtime do GenCorpChat independente do MCE, com dependências diretas somente em GenCore, GenLLMGwy e GenAKLmm;
 - organizar a leitura específica do GenCorpChat;
 - registrar proveniência, estado do checkout e integridade;
 - impedir que documentação seja confundida com código, runtime ou homologação.
@@ -20,6 +21,7 @@ Criar um repositório próprio para construir o agente GenCorpChat, iniciando pe
 - escolher stack ou instalar dependências;
 - alterar o MCE;
 - copiar o MCE inteiro ou documentos genéricos sem relação direta suficiente.
+- depender do MCE, do Event Fabric, RabbitMQ, Redis ou de qualquer outro componente legado em build ou runtime.
 
 ## Approaches
 
@@ -36,6 +38,8 @@ Criar um repositório próprio para construir o agente GenCorpChat, iniciando pe
 ## Result
 
 O novo repositório mantém as fontes em `docs/sources/mce/`, a especificação de entrada em `docs/specs/` e o manifesto de integridade em `docs/sources/mce/SOURCE-MANIFEST.md`.
+
+O MCE é apenas referência histórica. A arquitetura alvo do GenCorpChat será contratualizada exclusivamente com GenCore, GenLLMGwy e GenAKLmm.
 
 ## Open decisions
 

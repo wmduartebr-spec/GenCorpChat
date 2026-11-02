@@ -8,6 +8,7 @@
 - Toolkit usado: Vibe Coding Toolkit, revisão `790a895304e0c08b70a5b215c9d334f1c86b816c`.
 - Fonte: checkout local do Mind Cortex Ecosystem, SHA `a77ae291ffc50c64665cd56f32418b137a63d2e6`.
 - O checkout MCE estava sujo; o manifesto registra os estados dos quatro arquivos de escopo direto.
+- O MCE é somente fonte documental capturada; não é necessário para build ou runtime do GenCorpChat.
 
 ## Decisions and sources
 
@@ -22,7 +23,11 @@
 |---|---|---|---|
 | Git | Inicializado no repositório do GenCorpChat | Projeto | Validado; primeiro commit documental |
 | MCE sources | Copiados byte a byte | Fonte local | Validado por comparação e hashes |
-| Runtime/dependencies | Não adotados | Projeto | Não aplicável ao escopo documental |
+| GenCore | Dependência direta prevista | Contrato futuro | Ainda não validado neste repositório |
+| GenLLMGwy | Dependência direta prevista | Contrato futuro | Ainda não validado neste repositório |
+| GenAKLmm | Dependência direta prevista | Contrato futuro | Ainda não validado neste repositório |
+| MCE / Event Fabric / RabbitMQ / Redis | Não adotados | Referência documental apenas | Não são dependências do projeto |
+| Runtime | Não adotado | Projeto | Não aplicável ao escopo documental |
 
 ## Documentation created
 

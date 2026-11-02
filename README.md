@@ -1,6 +1,6 @@
 # GenCorpChat
 
-Repositório documental para a construção do agente **GenCorpChat**, com a especificação inicial trazida integralmente do Mind Cortex Ecosystem (MCE).
+Repositório documental para a construção do agente **GenCorpChat**. As especificações iniciais foram trazidas integralmente do Mind Cortex Ecosystem (MCE) como referência de produto e arquitetura, sem criar dependência do MCE.
 
 ## Escopo do primeiro commit
 
@@ -11,7 +11,9 @@ Este commit contém somente documentação:
 - documentação operacional do repositório;
 - manifesto com origem, estado do checkout e hashes dos arquivos copiados.
 
-Não há código, dependências, serviço, credenciais, integração executável ou afirmação de runtime neste commit.
+O GenCorpChat é um produto autônomo. Suas únicas dependências diretas previstas são **GenCore**, **GenLLMGwy** e **GenAKLmm**. Neste commit não há código, integração executável ou afirmação de runtime; a dependência desses três módulos ainda é uma fronteira arquitetural a ser contratualizada e validada.
+
+O MCE não é dependência de build, biblioteca, serviço, monorepo ou runtime. As cópias em `docs/sources/mce/` são apenas referência documental histórica.
 
 ## Documentação
 

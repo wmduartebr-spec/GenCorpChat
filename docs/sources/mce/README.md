@@ -1,6 +1,8 @@
 # Fontes integrais do MCE
 
-Esta pasta contém cópias byte a byte das fontes utilizadas para iniciar o GenCorpChat. O MCE continua sendo a origem; estas cópias servem para congelar o material de entrada deste repositório e permitir revisão rastreável.
+Esta pasta contém cópias byte a byte das fontes utilizadas como referência para iniciar o GenCorpChat. O MCE continua sendo a origem documental; estas cópias servem para congelar o material de entrada deste repositório e permitir revisão rastreável.
+
+O MCE não é dependência de build, biblioteca, serviço, monorepo ou runtime do GenCorpChat. Não importar, executar ou configurar os componentes descritos nestes arquivos como parte desta implementação. As dependências diretas previstas do GenCorpChat são somente GenCore, GenLLMGwy e GenAKLmm.
 
 ## Fontes diretas
 

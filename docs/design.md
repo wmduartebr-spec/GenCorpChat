@@ -2,11 +2,13 @@
 
 ## Direction
 
-O Chat Corporativo é uma superfície do MCE, não um produto visual isolado do restante da plataforma. Web, Desktop e Mobile devem expor as mesmas capacidades governadas; o canal pode mudar ergonomia, mas não permissões, decisão ou teto de efeito.
+O GenCorpChat é uma superfície autônoma de conversação corporativa. Web, Desktop e Mobile podem expor as mesmas capacidades governadas; o canal pode mudar ergonomia, mas não permissões, decisão ou teto de efeito. A implementação deverá usar apenas os contratos aprovados de GenCore, GenLLMGwy e GenAKLmm.
 
 Esta é uma direção documental, não uma interface implementada.
 
-## Referências do MCE
+## Referências documentais do MCE
+
+O MCE não é dependência de interface, build ou runtime. Os arquivos abaixo são referências preservadas para orientar decisões de produto e design:
 
 - As superfícies e a regra de ligação entre UI, módulos e Core estão na arquitetura integral em `sources/mce/mce-arquitetura-tres-planos-design.md`.
 - O posicionamento comercial de Chat Corporativo e KMS está em `sources/mce/mce-product-definition-commercial.md`.

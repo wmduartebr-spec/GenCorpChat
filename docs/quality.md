@@ -19,6 +19,7 @@ Para a integridade das fontes, comparar cada arquivo com o caminho MCE correspon
 - `git status` mostra o escopo efetivamente alterado.
 - `cmp`/SHA-256 provam a igualdade da cópia com a fonte observada, não a correção ou atualidade do conteúdo.
 - A existência de documentação não prova implementação, integração, operação ou homologação do GenCorpChat.
+- A presença das fontes MCE não prova nem deve criar dependência de build, biblioteca, serviço ou runtime.
 
 ## Testing strategy
 
@@ -27,6 +28,8 @@ Não há testes de runtime neste commit. O próximo plano deve definir testes de
 ## Review
 
 O escopo de revisão desta fundação é: seleção de fontes, preservação byte a byte, manifestação da origem, separação entre fonte e derivação, ausência de código/segredos e consistência dos links internos do novo repositório.
+
+Quando houver implementação, a revisão também deverá confirmar que as únicas dependências diretas são GenCore, GenLLMGwy e GenAKLmm e que nenhum import, pacote ou configuração aponta para o MCE ou para seu barramento.
 
 ## Security review
 

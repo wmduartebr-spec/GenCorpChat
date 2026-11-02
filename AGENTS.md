@@ -4,9 +4,18 @@
 
 Este repositório começa como documentação. Não adicionar código, dependências, serviços ou integrações sem uma entrega autorizada e um plano correspondente.
 
+O GenCorpChat é independente do MCE. As únicas dependências diretas permitidas no escopo atual são:
+
+- **GenCore**: contratos de núcleo, identidade, tenancy, autorização e efeitos governados, conforme os contratos que forem aprovados;
+- **GenLLMGwy**: acesso governado a modelos e roteamento de inferência;
+- **GenAKLmm**: memória corporativa, recuperação contextual e proveniência.
+
+Não introduzir dependência direta do MCE, de seus módulos, do Event Fabric, RabbitMQ, Redis ou de outro componente legado. As fontes MCE abaixo são somente referência documental e não devem ser importadas, executadas ou tratadas como runtime.
+
 ## Fontes canônicas
 
 - `docs/sources/mce/` contém cópias integrais das fontes usadas para iniciar o projeto.
+- Essas cópias registram a origem das decisões, mas não tornam o MCE uma dependência do GenCorpChat.
 - Não editar manualmente os arquivos dentro de `docs/sources/mce/` para “melhorar” texto, links ou nomenclatura.
 - Uma nova captura deve registrar a data, o SHA do MCE, o estado Git relevante e novos hashes no manifesto.
 - Conteúdo derivado deve apontar para a fonte; não apresentar arquitetura planejada como implementação comprovada.
