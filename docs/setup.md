@@ -4,7 +4,7 @@
 
 - Data da captura: 2026-11-02.
 - Produto: GenCorpChat.
-- Tipo de entrega: fundação documental, sem runtime.
+- Tipo de entrega: host WSGI mínimo + contrato executável; sem runtime externo.
 - Toolkit usado: Vibe Coding Toolkit, revisão `790a895304e0c08b70a5b215c9d334f1c86b816c`.
 - Fonte: checkout local do Mind Cortex Ecosystem, SHA `a77ae291ffc50c64665cd56f32418b137a63d2e6`.
 - O checkout MCE estava sujo; o manifesto registra os estados dos quatro arquivos de escopo direto.
@@ -27,7 +27,7 @@
 | GenLLMGwy | Dependência direta prevista | Contrato futuro | Ainda não validado neste repositório |
 | GenAKLmm | Dependência direta prevista | Contrato futuro | Ainda não validado neste repositório |
 | MCE / Event Fabric / RabbitMQ / Redis | Não adotados | Referência documental apenas | Não são dependências do projeto |
-| Runtime | Não adotado | Projeto | Não aplicável ao escopo documental |
+| Host WSGI | `gencorpchat/http.py` | Transporte do GenCorpChat | Testado localmente; composição externa |
 
 ## Documentation created
 
@@ -40,7 +40,7 @@
 | Destino novo e Git inicializado | Validated | `git init -b main` no diretório do projeto |
 | Fontes MCE copiadas | Validated | comparação byte a byte com os 11 caminhos de origem |
 | MCE preservado | Validated | nenhum comando de escrita foi executado no MCE |
-| Código/runtime | Not run | fora do escopo do primeiro commit |
+| Código/runtime local | Validated | `python3 -m pytest -q`, compileall |
 | Integração real/homologação | Pending | dependem de implementação e aceite posterior |
 
 ## Memory and harness evidence
@@ -49,4 +49,7 @@ As decisões duráveis deste projeto estão nos documentos versionados e no mani
 
 ## Pending work and next delivery
 
-Validar o conteúdo com o responsável pelo produto e então elaborar o plano técnico de implementação, mantendo fontes integrais, decisões vinculantes e evidências separadas.
+Compor o host com o endpoint real do GenAKLmm, resolver autenticado do
+GenCore e transporte real do GenLLMGwy em um launcher separado. Só então
+executar homologação de runtime e o fluxo E2E do GenCorpChat; o host local
+não encerra esses gates.

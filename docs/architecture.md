@@ -2,7 +2,11 @@
 
 ## Estado atual
 
-O repositório não possui código nem arquitetura executável. A arquitetura alvo registrada neste primeiro commit é a organização da especificação e a fronteira do GenCorpChat com os três módulos Gen previstos. O MCE aparece somente como fonte documental histórica.
+O repositório possui um host WSGI mínimo em `gencorpchat/http.py`. Ele é
+deliberadamente uma fronteira de transporte: não autentica, não resolve
+tenant, não mantém estado e não chama nenhum provider. A composição real é
+injetada pelo hospedeiro e pode ser construída pelo runtime do GenAKLmm com
+resolver do GenCore e transporte do GenLLMGwy.
 
 ## Mapa de diretórios
 
@@ -18,27 +22,33 @@ docs/design.md                     direção de interface, ainda não implementa
 docs/onboarding.md                 ordem de leitura e verificação
 docs/quality.md                    checks documentais
 docs/setup.md                      contexto, versões e evidências
+gencorpchat/http.py                host WSGI fino e fail-closed
+tests/test_runtime_contract.py     testes do contrato HTTP do host
 ```
 
 ## Fronteiras
 
-- **GenCorpChat:** agente e superfície de conversação corporativa; implementação ainda inexistente.
+- **GenCorpChat:** agente e superfície de conversação corporativa; host de transporte implementado, composição externa pendente.
 - **GenCore:** dependência direta prevista para os contratos de núcleo, identidade, tenancy, autorização e efeitos governados.
 - **GenLLMGwy:** dependência direta prevista para inferência, seleção/roteamento de modelos e limites operacionais.
 - **GenAKLmm:** dependência direta prevista para memória corporativa, recuperação contextual e proveniência.
 - **Fontes MCE:** cópias integrais para referência de produto e decisões; não são código, biblioteca, serviço ou dependência de runtime.
 
-## Arquitetura alvo
+## Arquitetura executável local
 
 ```text
-GenCorpChat
-    │
-    ├── GenCore    núcleo, identidade, tenancy, autorização e efeitos governados
-    ├── GenLLMGwy  inferência, modelos e roteamento governado
-    └── GenAKLmm   memória corporativa, recuperação e proveniência
+HTTP/WSGI host (GenCorpChat)
+    │ endpoint injetado
+    └── GenAKLmm MindChatEndpoint
+          ├── resolver autenticado do GenCore
+          ├── Context Broker / proveniência
+          └── transporte e política do GenLLMGwy
 ```
 
-Os contratos, protocolos e formas de autenticação entre esses módulos ainda não foram implementados nem validados neste repositório.
+O host local e seu contrato de transporte estão implementados e testados.
+Autenticação GenCore, execução real do GenLLMGwy, frontend, deploy e
+operação multi-tenant continuam gates externos; não são inferidos pela
+existência do adaptador.
 
 O GenCorpChat não depende diretamente do MCE, do Event Fabric, RabbitMQ, Redis ou de qualquer outro componente do MCE. Se uma necessidade assíncrona surgir, ela deverá ser atendida por um contrato aprovado de um módulo Gen, e não pela adoção implícita do barramento legado.
 
@@ -51,7 +61,7 @@ docs/sources/mce/
         ↓ índice e rastreabilidade
 docs/specs/gencorpchat.md
         ↓ aprovação e contratos dos módulos Gen
-implementação futura do GenCorpChat (fora do escopo deste commit)
+gencorpchat/http.py (host local; composição externa)
 ```
 
 ## Decisões registradas

@@ -2,7 +2,13 @@
 
 ## Commands
 
-Este é um repositório documental, portanto não há lint de código, typecheck, testes, build ou auditoria de dependências no primeiro commit.
+O host não possui dependências de terceiros. Os comandos mínimos são:
+
+```bash
+python3 -m pytest -q
+python3 -m compileall -q gencorpchat
+git diff --check
+```
 
 Checks aplicáveis:
 
@@ -23,13 +29,19 @@ Para a integridade das fontes, comparar cada arquivo com o caminho MCE correspon
 
 ## Testing strategy
 
-Não há testes de runtime neste commit. O próximo plano deve definir testes de contratos, autorização, proveniência, recuperação contextual, falhas e comportamento da interface antes da implementação correspondente.
+`tests/test_runtime_contract.py` exercita a fronteira WSGI com um endpoint
+injetado: encaminhamento de contexto, recusa antes da chamada, limite de
+corpo, JSON inválido, sanitização de exceções e resposta fora do contrato.
+Os testes não fingem autenticação ou provider; esses componentes entram pela
+composição externa do endpoint.
 
 ## Review
 
 O escopo de revisão desta fundação é: seleção de fontes, preservação byte a byte, manifestação da origem, separação entre fonte e derivação, ausência de código/segredos e consistência dos links internos do novo repositório.
 
-Quando houver implementação, a revisão também deverá confirmar que as únicas dependências diretas são GenCore, GenLLMGwy e GenAKLmm e que nenhum import, pacote ou configuração aponta para o MCE ou para seu barramento.
+Na implementação, a revisão confirma que as únicas dependências diretas são
+GenCore, GenLLMGwy e GenAKLmm e que nenhum import, pacote ou configuração
+aponta para o MCE ou para seu barramento. O host atual usa apenas a stdlib.
 
 ## Security review
 
