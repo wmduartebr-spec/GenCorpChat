@@ -18,7 +18,7 @@ Para a integridade das fontes, comparar cada arquivo com o caminho MCE correspon
 - `git diff --check` detecta erros de whitespace no diff do repositório.
 - `git status` mostra o escopo efetivamente alterado.
 - `cmp`/SHA-256 provam a igualdade da cópia com a fonte observada, não a correção ou atualidade do conteúdo.
-- A existência de documentação não prova implementação, integração, operação ou homologação do Mind Chat.
+- A existência de documentação não prova implementação, integração, operação ou homologação do GenCorpChat.
 
 ## Testing strategy
 

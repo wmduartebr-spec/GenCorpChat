@@ -1,4 +1,4 @@
-# Mind Chat Corporativo
+# GenCorpChat
 
 ## Escopo atual
 

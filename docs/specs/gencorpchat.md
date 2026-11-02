@@ -1,10 +1,10 @@
-# Mind Chat Corporativo — especificação de entrada
+# GenCorpChat — especificação de entrada
 
 **Status:** fundação documental; não é implementação nem homologação.
 
 ## 1. Propósito
 
-Organizar a construção do agente Mind Chat Corporativo a partir das especificações vigentes no MCE, preservando o material original e mantendo rastreabilidade para cada decisão.
+Organizar a construção do agente GenCorpChat a partir das especificações vigentes no MCE, preservando o material original e mantendo rastreabilidade para cada decisão.
 
 ## 2. Definição de produto
 

@@ -1,16 +1,16 @@
-# Mind Chat Corporativo — desenho da fundação documental
+# GenCorpChat — desenho da fundação documental
 
 **Data:** 2026-11-02
 **Escopo:** primeiro commit, somente documentação
 
 ## Intent
 
-Criar um repositório próprio para construir o agente Mind Chat Corporativo, iniciando pela especificação integral já existente no Mind Cortex Ecosystem.
+Criar um repositório próprio para construir o agente GenCorpChat, iniciando pela especificação integral já existente no Mind Cortex Ecosystem.
 
 ## Goals
 
 - preservar fontes MCE sem reescrita;
-- organizar a leitura específica do Mind Chat;
+- organizar a leitura específica do GenCorpChat;
 - registrar proveniência, estado do checkout e integridade;
 - impedir que documentação seja confundida com código, runtime ou homologação.
 
@@ -25,7 +25,7 @@ Criar um repositório próprio para construir o agente Mind Chat Corporativo, in
 
 1. **Cópia integral rastreável — escolhida.** Copia as quatro fontes que mencionam diretamente o Chat Corporativo e os sete ADRs que a arquitetura referencia; acrescenta índice, manifesto e documentos de operação.
 2. **Reescrita consolidada.** Seria mais curta, mas perderia a garantia de texto integral e dificultaria distinguir fonte de interpretação.
-3. **Cópia integral de toda a documentação MCE.** Preservaria mais contexto, mas misturaria escopos e criaria um novo monorepo documental em vez de uma base específica do Mind Chat.
+3. **Cópia integral de toda a documentação MCE.** Preservaria mais contexto, mas misturaria escopos e criaria um novo monorepo documental em vez de uma base específica do GenCorpChat.
 
 ## Constraints
 

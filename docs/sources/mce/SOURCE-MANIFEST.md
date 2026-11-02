@@ -29,5 +29,5 @@ Os arquivos abaixo foram copiados do estado de trabalho observado no MCE. Para a
 
 - A captura não altera, limpa, commita ou restaura o MCE.
 - A cópia integral preserva o conteúdo, não garante que todos os links relativos apontem para a nova árvore.
-- Os documentos de origem descrevem produto, arquitetura ou decisões; não são prova de implementação, deploy, runtime ou homologação do Mind Chat.
+- Os documentos de origem descrevem produto, arquitetura ou decisões; não são prova de implementação, deploy, runtime ou homologação do GenCorpChat.
 - Uma atualização posterior deve gerar novo manifesto ou uma nova entrada versionada, mantendo o histórico desta captura.

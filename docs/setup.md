@@ -3,7 +3,7 @@
 ## Source and context
 
 - Data da captura: 2026-11-02.
-- Produto: Mind Chat Corporativo.
+- Produto: GenCorpChat.
 - Tipo de entrega: fundação documental, sem runtime.
 - Toolkit usado: Vibe Coding Toolkit, revisão `790a895304e0c08b70a5b215c9d334f1c86b816c`.
 - Fonte: checkout local do Mind Cortex Ecosystem, SHA `a77ae291ffc50c64665cd56f32418b137a63d2e6`.
@@ -20,13 +20,13 @@
 
 | Component | Action and reason | Scope | State and evidence |
 |---|---|---|---|
-| Git | Inicializado no repositório do Mind Chat | Projeto | Validado; primeiro commit documental |
+| Git | Inicializado no repositório do GenCorpChat | Projeto | Validado; primeiro commit documental |
 | MCE sources | Copiados byte a byte | Fonte local | Validado por comparação e hashes |
 | Runtime/dependencies | Não adotados | Projeto | Não aplicável ao escopo documental |
 
 ## Documentation created
 
-`PRODUCT.md`, `README.md`, `AGENTS.md`, `CLAUDE.md`, `docs/architecture.md`, `docs/design.md`, `docs/onboarding.md`, `docs/quality.md`, `docs/setup.md`, `docs/specs/mind-chat-corporativo.md`, `docs/superpowers/specs/2026-11-02-mind-chat-corporativo-design.md` e o manifesto de fontes foram criados para este projeto.
+`PRODUCT.md`, `README.md`, `AGENTS.md`, `CLAUDE.md`, `docs/architecture.md`, `docs/design.md`, `docs/onboarding.md`, `docs/quality.md`, `docs/setup.md`, `docs/specs/gencorpchat.md`, `docs/superpowers/specs/2026-11-02-gencorpchat-design.md` e o manifesto de fontes foram criados para este projeto.
 
 ## Checks
 

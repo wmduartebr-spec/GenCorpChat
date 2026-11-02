@@ -2,7 +2,7 @@
 
 ## Estado atual
 
-O repositório não possui código nem arquitetura executável. A arquitetura registrada neste primeiro commit é a organização da especificação e a relação de proveniência entre o Mind Chat e o MCE.
+O repositório não possui código nem arquitetura executável. A arquitetura registrada neste primeiro commit é a organização da especificação e a relação de proveniência entre o GenCorpChat e o MCE.
 
 ## Mapa de diretórios
 
@@ -23,7 +23,7 @@ docs/setup.md                      contexto, versões e evidências
 ## Fronteiras
 
 - **Fonte MCE:** preserva o texto original e as decisões registradas.
-- **Especificação Mind Chat:** organiza a leitura e explicita o que é derivação para o novo produto.
+- **Especificação GenCorpChat:** organiza a leitura e explicita o que é derivação para o novo produto.
 - **Implementação futura:** ainda inexistente; deverá respeitar os contratos e fronteiras que forem aprovados.
 
 ## Fluxo documental
@@ -33,9 +33,9 @@ MCE local observado
         ↓ cópia integral verificável
 docs/sources/mce/
         ↓ índice e rastreabilidade
-docs/specs/mind-chat-corporativo.md
+docs/specs/gencorpchat.md
         ↓ aprovação e plano posterior
-implementação do Mind Chat (fora do escopo deste commit)
+implementação do GenCorpChat (fora do escopo deste commit)
 ```
 
 ## Decisões registradas

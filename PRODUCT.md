@@ -1,8 +1,8 @@
-# Mind Chat Corporativo
+# GenCorpChat
 
 ## Problem and objective
 
-O Mind Chat Corporativo é a superfície de conversação corporativa contextualizada do MCE. Seu objetivo é permitir que pessoas autorizadas consultem conhecimento organizacional, recebam respostas fundamentadas em fontes permitidas e preservem contexto, proveniência, permissões e ciclo de vida da informação.
+O GenCorpChat é a superfície de conversação corporativa contextualizada do MCE. Seu objetivo é permitir que pessoas autorizadas consultem conhecimento organizacional, recebam respostas fundamentadas em fontes permitidas e preservem contexto, proveniência, permissões e ciclo de vida da informação.
 
 Este primeiro commit não implementa o agente; ele consolida a base documental necessária para construí-lo sem separar o produto das decisões do MCE.
 
@@ -51,7 +51,7 @@ O primeiro release deste repositório é documental:
 
 - O repositório é documental e não escolhe stack de implementação neste commit.
 - A fonte de produto é o MCE local no estado observado em 2026-11-02, com alterações locais preservadas e registradas.
-- A cópia integral fica em `docs/sources/mce/`; documentos do Mind Chat apontam para ela e não a substituem.
+- A cópia integral fica em `docs/sources/mce/`; documentos do GenCorpChat apontam para ela e não a substituem.
 
 ## Assumptions and pending decisions
 
@@ -68,7 +68,7 @@ O primeiro release deste repositório é documental:
 
 ## Next delivery
 
-Após aprovação desta base documental, produzir o plano técnico do Mind Chat Corporativo com contratos verificáveis, dependências, riscos, etapas e critérios de aceite.
+Após aprovação desta base documental, produzir o plano técnico do GenCorpChat com contratos verificáveis, dependências, riscos, etapas e critérios de aceite.
 
 ## Maintenance
 

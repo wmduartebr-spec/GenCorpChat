@@ -9,7 +9,7 @@
 ## First read
 
 1. Leia [PRODUCT.md](../PRODUCT.md).
-2. Leia [docs/specs/mind-chat-corporativo.md](specs/mind-chat-corporativo.md).
+2. Leia [docs/specs/gencorpchat.md](specs/gencorpchat.md).
 3. Consulte [docs/sources/mce/README.md](sources/mce/README.md).
 4. Verifique [docs/sources/mce/SOURCE-MANIFEST.md](sources/mce/SOURCE-MANIFEST.md).
 5. Leia as fontes integrais conforme a necessidade da decisão.

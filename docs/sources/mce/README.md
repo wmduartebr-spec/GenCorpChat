@@ -1,6 +1,6 @@
 # Fontes integrais do MCE
 
-Esta pasta contém cópias byte a byte das fontes utilizadas para iniciar o Mind Chat Corporativo. O MCE continua sendo a origem; estas cópias servem para congelar o material de entrada deste repositório e permitir revisão rastreável.
+Esta pasta contém cópias byte a byte das fontes utilizadas para iniciar o GenCorpChat. O MCE continua sendo a origem; estas cópias servem para congelar o material de entrada deste repositório e permitir revisão rastreável.
 
 ## Fontes diretas
 

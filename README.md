@@ -1,6 +1,6 @@
-# Mind Chat Corporativo
+# GenCorpChat
 
-Repositório documental para a construção do agente **Mind Chat Corporativo**, com a especificação inicial trazida integralmente do Mind Cortex Ecosystem (MCE).
+Repositório documental para a construção do agente **GenCorpChat**, com a especificação inicial trazida integralmente do Mind Cortex Ecosystem (MCE).
 
 ## Escopo do primeiro commit
 
@@ -16,7 +16,7 @@ Não há código, dependências, serviço, credenciais, integração executável
 ## Documentação
 
 - [Produto e escopo](PRODUCT.md)
-- [Especificação do Mind Chat](docs/specs/mind-chat-corporativo.md)
+- [Especificação do GenCorpChat](docs/specs/gencorpchat.md)
 - [Fontes integrais do MCE](docs/sources/mce/README.md)
 - [Manifesto de proveniência](docs/sources/mce/SOURCE-MANIFEST.md)
 - [Arquitetura documental](docs/architecture.md)
@@ -32,4 +32,4 @@ Não é necessário instalar nada para consultar a especificação. Acesse os do
 
 ## Próxima entrega
 
-Validar a especificação documental do Mind Chat e, somente depois, preparar o plano técnico de implementação, contratos de integração e critérios de aceite executáveis.
+Validar a especificação documental do GenCorpChat e, somente depois, preparar o plano técnico de implementação, contratos de integração e critérios de aceite executáveis.
