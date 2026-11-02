@@ -1,0 +1,16 @@
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# No primeiro commit documental: não versionar segredos, ambientes ou saídas locais.
+.env
+.env.*
+!.env.example
+coverage/
+dist/
+build/
+node_modules/
+__pycache__/
+.pytest_cache/
