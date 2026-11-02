@@ -35,6 +35,9 @@ corpo, JSON inválido, sanitização de exceções e resposta fora do contrato.
 Os testes não fingem autenticação ou provider; esses componentes entram pela
 composição externa do endpoint.
 
+`tests/test_web_surface.py` verifica o shell local, a ausência de URLs
+remotas/credenciais e o uso de `textContent` na renderização da resposta.
+
 ## Review
 
 O escopo de revisão desta fundação é: seleção de fontes, preservação byte a byte, manifestação da origem, separação entre fonte e derivação, ausência de código/segredos e consistência dos links internos do novo repositório.

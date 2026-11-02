@@ -17,8 +17,9 @@ O GenCorpChat é um produto autônomo. Suas únicas dependências diretas são
 **GenCore**, **GenLLMGwy** e **GenAKLmm**. O pacote atual adiciona somente o
 host WSGI fino em `gencorpchat/http.py`: ele recebe um endpoint governado já
 composto pelo GenAKLmm, encaminha JSON e metadados de transporte e falha
-fechado. Não autentica, não resolve tenant, não chama provider e não depende
-do MCE.
+fechado. A mesma aplicação serve o shell local `/app/chat`, sem script remoto
+ou credencial. Não autentica, não resolve tenant, não chama provider e não
+depende do MCE.
 
 O MCE não é dependência de build, biblioteca, serviço, monorepo ou runtime. As cópias em `docs/sources/mce/` são apenas referência documental histórica.
 
@@ -35,6 +36,7 @@ O MCE não é dependência de build, biblioteca, serviço, monorepo ou runtime. 
 - [Setup e evidências](docs/setup.md)
 - [Instruções para agentes](AGENTS.md)
 - [Contrato executável do host](docs/specs/2026-11-02-gencorpchat-runtime-contract.md)
+- [Contrato da superfície web](docs/specs/2026-11-02-gencorpchat-surface-contract.md)
 
 ## Uso
 

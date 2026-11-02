@@ -13,6 +13,8 @@ from collections.abc import Mapping
 from datetime import datetime, timezone
 from typing import Any, Callable, Protocol
 
+from .frontend import CHAT_HTML
+
 
 class _Endpoint(Protocol):
     def handle(
@@ -71,6 +73,8 @@ class GenCorpChatWSGI:
     def __call__(self, environ: Mapping[str, Any], start_response: Callable[..., Any]) -> list[bytes]:
         if not isinstance(environ, Mapping):
             return self._respond(start_response, 422, {"error": "MIND_CHAT_REQUEST_INVALID"})
+        if environ.get("REQUEST_METHOD") == "GET" and environ.get("PATH_INFO") == "/app/chat":
+            return self._respond_html(start_response, CHAT_HTML)
         if environ.get("REQUEST_METHOD") != "POST" or environ.get("PATH_INFO") != "/api/mind-chat":
             return self._respond(start_response, 422, {"error": "MIND_CHAT_REQUEST_INVALID"})
         if _content_type(environ.get("CONTENT_TYPE")) != "application/json":
@@ -112,6 +116,15 @@ class GenCorpChatWSGI:
         start_response(
             f"{status} {phrase}",
             [("Content-Type", "application/json"), ("Content-Length", str(len(encoded)))],
+        )
+        return [encoded]
+
+    @staticmethod
+    def _respond_html(start_response: Callable[..., Any], html: str) -> list[bytes]:
+        encoded = html.encode("utf-8")
+        start_response(
+            "200 OK",
+            [("Content-Type", "text/html; charset=utf-8"), ("Content-Length", str(len(encoded)))],
         )
         return [encoded]
 

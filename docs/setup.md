@@ -27,7 +27,7 @@
 | GenLLMGwy | Dependência direta prevista | Contrato futuro | Ainda não validado neste repositório |
 | GenAKLmm | Dependência direta prevista | Contrato futuro | Ainda não validado neste repositório |
 | MCE / Event Fabric / RabbitMQ / Redis | Não adotados | Referência documental apenas | Não são dependências do projeto |
-| Host WSGI | `gencorpchat/http.py` | Transporte do GenCorpChat | Testado localmente; composição externa |
+| Host WSGI + shell | `gencorpchat/http.py`, `frontend.py` | Transporte e superfície local | Testado localmente; composição externa |
 
 ## Documentation created
 

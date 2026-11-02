@@ -23,7 +23,9 @@ docs/onboarding.md                 ordem de leitura e verificação
 docs/quality.md                    checks documentais
 docs/setup.md                      contexto, versões e evidências
 gencorpchat/http.py                host WSGI fino e fail-closed
+gencorpchat/frontend.py            shell local /app/chat
 tests/test_runtime_contract.py     testes do contrato HTTP do host
+tests/test_web_surface.py          testes da superfície web
 ```
 
 ## Fronteiras
@@ -45,7 +47,8 @@ HTTP/WSGI host (GenCorpChat)
           └── transporte e política do GenLLMGwy
 ```
 
-O host local e seu contrato de transporte estão implementados e testados.
+O host local, o shell `/app/chat` e seus contratos de transporte estão
+implementados e testados.
 Autenticação GenCore, execução real do GenLLMGwy, frontend, deploy e
 operação multi-tenant continuam gates externos; não são inferidos pela
 existência do adaptador.
