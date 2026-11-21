@@ -24,24 +24,24 @@ GenCore0 e GenEvent-Fabric não se aplicam a este pacote: GenCore0 ainda não te
 
 | Regra de negócio | Dono único | Contrato |
 |---|---|---|
-| Resolução de identidade/tenant a partir de headers de transporte | GenCore | resolver `authenticated_input_resolver` (citado em `docs/HOMOLOGACAO_GENCORPCHAT_RESULTADO.md`); contrato formal ainda a confirmar no repositório do GenCore |
-| Recuperação governada de conhecimento (busca, clearance, citações) | GenAKLmm | `ContextBroker` / `build_mind_chat_endpoint` (release 0.1.0 do GenAKLmm); contrato formal ainda a confirmar no repositório do GenAKLmm |
-| Chamada de modelo de linguagem | GenLLMGwy | `GenLLMGwyClient`; contrato formal ainda a confirmar no repositório do GenLLMGwy |
+| Resolução de identidade/tenant a partir de headers de transporte | GenCore | resolver `authenticated_input_resolver` (citado em `docs/HOMOLOGACAO_GENCORPCHAT_RESULTADO.md`); contrato formal ainda não confirmado no repositório do GenCore — nenhuma implementação de `IdentityResolver`/`AuthorizationResolver` (protocolos exigidos por `integracoes/gencore/ports.py` do GenAKLmm) encontrada em GenCore0/1/2 na busca de 2026-11-21 |
+| Recuperação governada de conhecimento (busca, clearance, citações) | GenAKLmm | `ContextBroker` / `build_mind_chat_endpoint` — **confirmado no repositório de origem**: mesclado na `main` do GenAKLmm no commit `40ce7464b970eb6d6b6cc48113d3e8349bd22504` ("feat(integration): integra branch v010-audit-consolidado", 2026-11-20), não mais só na branch não mesclada citada na versão anterior desta spec |
+| Chamada de modelo de linguagem | GenLLMGwy | contrato real é o OpenAPI v1 publicado pelo próprio GenLLMGwy (`GenLLMGwy/docs/genllmgwy/openapi-v1-baseline.json`, confirmado em 2026-11-21); `GenLLMGwyClient`/`GenLLMGwyHTTPTransport` é o adaptador consumidor desse contrato dentro do próprio GenAKLmm (`integracoes/genllmgwy/client.py` e `http.py`), não um artefato que o GenLLMGwy publica sob esse nome — correção de nomenclatura desta spec |
 | Normalização de headers de transporte HTTP (`HTTP_*` → alias minúsculo) | GenCorpChat (este pacote) | interno a `gencorpchat/http.py::_transport_context`; não exposto fora do processo |
 | Validação de forma da requisição (método, path, content-type, request-id, tamanho) | GenCorpChat (este pacote) | interno a `gencorpchat/http.py::GenCorpChatWSGI.__call__` |
 
-Nenhuma dessas regras é duplicada em outro lugar deste repositório; a composição do endpoint (quem instancia `ContextBroker`/`GenLLMGwyClient`/resolver e os injeta em `GenCorpChatWSGI`) não existe neste pacote e é a próxima pendência (seção 13).
+Nenhuma dessas regras é duplicada em outro lugar deste repositório; a composição do endpoint (quem instancia `ContextBroker`/o adaptador do GenLLMGwy/resolver do GenCore e os injeta em `GenCorpChatWSGI`) não existe neste pacote. A metade GenAKLmm dessa composição (`build_mind_chat_endpoint`) já existe e está confirmada (ver tabela acima); a metade GenCore ainda não — ver seção 13.
 
-| Pronto para container | Atende | Justificativa |
-|---|---|---|
-| Stateless (estado em store externo) | sim | `GenCorpChatWSGI` só guarda o endpoint injetado e um `_clock` opcional, ambos imutáveis após `__init__`; nenhuma variável de instância muda entre chamadas |
-| Configuração por ambiente; segredos por referência | não | a composição do endpoint (onde entrariam segredos de GenCore/GenLLMGwy) está fora do código medido neste pacote; não há evidência de como ela será configurada |
-| Um processo por responsabilidade | sim | um único processo WSGI, uma única responsabilidade (adaptar HTTP ao endpoint) |
-| Health e readiness, encerramento gracioso | não | não há rota de health/readiness implementada; encerramento gracioso é delegado ao servidor WSGI hospedeiro, não medido aqui |
-| Contrato versionado | não | o frontend envia `schema_version: 1`, mas `gencorpchat/http.py` não valida nem versiona esse campo — gap real, não um "não se aplica" |
-| Idempotência nas operações com efeito | n/a | este pacote só lê/consulta; não há operação com efeito (persistência é GCC-P04) |
-| Imagem mínima e versão pinada | não | não existe Dockerfile neste pacote |
-| Sem dependência de host | sim | `grep -rn "import socket\|import requests\|import httpx\|import subprocess\|import urllib"  gencorpchat/` → vazio (reproduzido na homologação); nenhum caminho absoluto ou `localhost` fixo no código |
+| Pronto para container | Atende | Justificativa | Comando de verificação |
+|---|---|---|---|
+| Stateless (estado em store externo) | sim | `GenCorpChatWSGI` só guarda o endpoint injetado e um `_clock` opcional, ambos imutáveis após `__init__`; nenhuma variável de instância muda entre chamadas | `grep -n "self\._endpoint\s*=\|self\._clock\s*=" gencorpchat/http.py` → só as duas atribuições dentro de `__init__` |
+| Configuração por ambiente; segredos por referência | não | a composição do endpoint (onde entrariam segredos de GenCore/GenLLMGwy) está fora do código medido neste pacote; não há evidência de como ela será configurada | `grep -rn "os\.environ\|os\.getenv" gencorpchat/` → vazio; nenhuma leitura de ambiente neste pacote |
+| Um processo por responsabilidade | sim | um único processo WSGI, uma única responsabilidade (adaptar HTTP ao endpoint) | `grep -n "^class " gencorpchat/http.py` → 2 ocorrências: `_Endpoint(Protocol)` (só declara a interface esperada do endpoint injetado, não é uma segunda implementação) e `GenCorpChatWSGI` (a única classe concreta do módulo) |
+| Health e readiness, encerramento gracioso | não | não há rota de health/readiness implementada; encerramento gracioso é delegado ao servidor WSGI hospedeiro, não medido aqui | `grep -rniE "health|readiness" gencorpchat/` → vazio |
+| Contrato versionado | não | o frontend envia `schema_version: 1`, mas `gencorpchat/http.py` não valida nem versiona esse campo — gap real, não um "não se aplica" | `grep -n "schema_version" gencorpchat/http.py` → vazio (campo não é lido nem validado pelo host) |
+| Idempotência nas operações com efeito | n/a | este pacote só lê/consulta; não há operação com efeito (persistência é GCC-P04) | `grep -n "PATH_INFO" gencorpchat/http.py` → só as duas rotas desta spec (`POST /api/mind-chat`, `GET /app/chat`); nenhuma rota de escrita neste host |
+| Imagem mínima e versão pinada | não | não existe Dockerfile neste pacote | `test -f Dockerfile && echo encontrado \|\| echo "nao encontrado"` → `nao encontrado` |
+| Sem dependência de host | sim | `grep -rn "import socket\|import requests\|import httpx\|import subprocess\|import urllib"  gencorpchat/` → vazio (reproduzido na homologação); nenhum caminho absoluto ou `localhost` fixo no código | (comando na própria coluna à esquerda) |
 
 ## 4. Requisitos e aceite
 
@@ -61,13 +61,20 @@ Comando agregado, reproduzido nesta sessão em worktree isolado (`git worktree a
 
 ## 5. Estados e regras de falha
 
-- ausente: corpo ou `CONTENT_LENGTH` ausentes → `_read_body` retorna `None` → 422 `MIND_CHAT_REQUEST_INVALID`, endpoint nunca chamado
+Enumerados na ordem em que `GenCorpChatWSGI.__call__` e `_read_body` os checam (baseline `e1b1f62d...`, `gencorpchat/http.py` linhas 73–154):
+
+- corrompido: `environ` recebido não é um `Mapping` (host WSGI entregou algo inesperado) → 422 `MIND_CHAT_REQUEST_INVALID` antes de qualquer outra checagem, endpoint nunca chamado
 - desconhecido: `Content-Type` fora de `application/json` (inclusive ausente ou com parâmetros divergentes) → 422, endpoint nunca chamado
-- inválido: JSON malformado, método/path fora de `POST /api/mind-chat` e `GET /app/chat`, ou `X-Request-ID` fora do alfabeto permitido (`_REQUEST_ID_CHARS`, 1–128 caracteres) → 422, endpoint nunca chamado
-- vazio: payload JSON vazio (`{}`) é um `Mapping` válido e é repassado ao endpoint injetado; este pacote não decide o que um payload vazio significa — isso é do contrato do endpoint (GenAKLmm/GenCore), fora do escopo
+- inválido: método/path fora de `POST /api/mind-chat` e `GET /app/chat`, ou `X-Request-ID` fora do alfabeto permitido (`_REQUEST_ID_CHARS`, 1–128 caracteres) → 422, endpoint nunca chamado
+- ausente (corpo): `CONTENT_LENGTH` ausente ou não numérico (`not raw_length.isdigit()` — inclusive negativo, vazio ou não-dígito) → `_read_body` retorna `None` → 422, endpoint nunca chamado
+- ausente (stream): `wsgi.input` ausente ou sem método `.read()` chamável → `_read_body` retorna `None` → 422, endpoint nunca chamado
+- leitura curta: `stream.read(length)` devolve menos bytes que o declarado em `CONTENT_LENGTH`, ou algo que não é `bytes` → `_read_body` retorna `None` → 422, endpoint nunca chamado
+- zero: corpo com `CONTENT_LENGTH: 0` é lido como `b""`; `json.loads` de bytes vazios levanta `JSONDecodeError` → mesmo caminho de "JSON malformado" abaixo, 422
+- JSON malformado: `json.loads`/decodificação UTF-8 falha → 422, endpoint nunca chamado
+- JSON com raiz errada: `json.loads` decodifica, mas o valor raiz não é um `Mapping` (lista, string, número, booleano ou `null` no nível mais externo) → 422, endpoint nunca chamado — caso hoje **não cobre por teste dedicado** (seção 13)
+- vazio (payload): payload JSON vazio (`{}`) é um `Mapping` válido e é repassado ao endpoint injetado; este pacote não decide o que um payload vazio significa — isso é do contrato do endpoint (GenAKLmm/GenCore), fora do escopo
 - indisponível: endpoint levanta exceção → 503 `GENCORPCHAT_FAILED`, sem detalhe interno no corpo da resposta
 - negado: endpoint retorna status 403 com `error` em `MIND_CHAT_DENIED`/`MIND_CHAT_REQUEST_INVALID`/`MIND_CHAT_UNAVAILABLE`/`MIND_CHAT_FAILED`/`GENCORPCHAT_FAILED` → repassado como veio, desde que a forma seja válida (`_validated_result`); a decisão de negar é do endpoint, não deste host
-- zero: corpo com `CONTENT_LENGTH: 0` é lido como `b""`; `json.loads` de bytes vazios levanta `JSONDecodeError` → mesmo caminho de "inválido", 422
 
 Concorrência, retry, timeout e replay: não se aplicam a este pacote — o host é síncrono, sem estado entre chamadas, sem retry próprio; cancelamento e degradação são responsabilidade do endpoint injetado. Rollback: ver seção 12.
 
@@ -121,8 +128,9 @@ Reversão segura: a branch `feature/gencorpchat-v0.1.0` nunca foi publicada; rev
 
 ## 13. Decisões abertas
 
-- Contrato formal versionado de GenCore (resolver de identidade), GenLLMGwy (`GenLLMGwyClient`) e GenAKLmm (`ContextBroker`/`build_mind_chat_endpoint`) — nenhum dos três está confirmado no repositório de origem a partir deste pacote; precisa ser verificado lá, não suposto aqui.
-- Quem compõe o endpoint injetado (onde instanciar `ContextBroker`, `GenLLMGwyClient` e o resolver, e como configurar seus segredos) — item "não" do checklist de container (seção 3); sem isso, "pronto para container" não avança.
+- Contrato formal de identidade/autorização do GenCore (`IdentityResolver`/`AuthorizationResolver`) — ainda não confirmado em GenCore0/1/2 (busca em 2026-11-21, seção 3). GenLLMGwy e GenAKLmm estão confirmados em seus próprios repositórios (seção 3); resta só o GenCore.
+- Quem compõe o endpoint injetado (onde instanciar `ContextBroker`, o adaptador do GenLLMGwy e o resolver do GenCore, e como configurar seus segredos) — item "não" do checklist de container (seção 3); sem isso, "pronto para container" não avança. A função `build_mind_chat_endpoint` (GenAKLmm) já faz essa composição para a metade GenAKLmm+GenLLMGwy; falta só o resolver real do GenCore ser passado a ela.
 - Publicação da branch `feature/gencorpchat-v0.1.0` em um remoto — hoje é ponto único de falha (só em disco); owner decide quando e para onde.
 - Pedido formal de homologação rasa desta spec (owner: arquiteto; homologador: modelo diferente, par de agent-bridge a escolher pelo owner) — ainda não feito.
 - Validação de `schema_version` no host (hoje enviado pelo frontend mas não verificado em `http.py`) — gap real, candidato a requisito novo em revisão futura deste pacote.
+- Cobertura de teste real para os estados "corrompido" (`environ` não `Mapping`), "ausente (stream)", "leitura curta" e "JSON com raiz errada" (seção 5) — nenhum tem teste dedicado em `tests/test_runtime_contract.py` na suíte atual (verificado em 2026-11-21, listagem completa de `test_*` do arquivo). O comportamento de fail-closed é real (código lido linha a linha), mas não está coberto por teste — achado de homologação rasa (parecer Codex, hash `a5c10fe2c8f8`); candidato a requisito novo (ex.: GCC-P01-R10) numa revisão de construção futura, não escrito aqui porque escrever teste é código, fora do papel do arquiteto.
