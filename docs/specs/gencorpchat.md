@@ -67,8 +67,8 @@ Pontos que precisam permanecer explícitos durante a implementação:
 
 | Pacote | Capacidade | Estado |
 |---|---|---|
-| [GCC-P01](packages/GCC-P01-nucleo-retrieve-governado.md) | Recuperação governada + resposta com citações | Integrada (código homologado em branch local não publicada; spec formalizada retroativamente) |
-| GCC-P02 | KMS JIT: gatilho por abertura de tarefa | Não escrito — depende de medir o estado real de eventos de abertura de tarefa nos sistemas de origem |
+| [GCC-P01](packages/GCC-P01-nucleo-retrieve-governado.md) | Recuperação governada + resposta com citações | Integrada (código homologado em branch local não publicada; spec formalizada retroativamente); homologação rasa em andamento |
+| [GCC-P02](packages/GCC-P02-sintese-pacote-jit-sob-requisicao.md) | Síntese de pacote JIT sob requisição explícita (sem disparo automático — medição de 2026-11-21 não encontrou mecanismo de evento real em nenhum repositório Gen\*) | Draft — especificado, sem código; depende de GCC-P01 homologado para avançar a RED |
 | GCC-P03 | 4 fontes de informação nova | Não escrito — decisão pesada (Agent Crawlers tocam robots.txt/termos de terceiros; Integration APIs têm escrita externa) |
 | GCC-P04 | HITL e persistência de volta no GenAKLmm | Não escrito — depende do contrato de Ingest→Govern do GenAKLmm, a confirmar no repositório dele |
 | GCC-P05 | UI/UX completa | Não escrito — bloqueado por consulta a `ux-designer`, `design-system-architect`, `a11y-architect` (spec de UI incompleta é recusada) |

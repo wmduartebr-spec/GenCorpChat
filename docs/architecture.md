@@ -56,7 +56,7 @@ Os contratos, protocolos e formas de autenticação entre esses módulos ainda n
 | Pacote | Capacidade | Critério de saída | Estado |
 |---|---|---|---|
 | GCC-P01 | Recuperação governada + resposta com citações | Resposta sempre com citação válida; sem vazamento acima do clearance | **Homologado** (SHA `e1b1f62d...`, branch local) |
-| GCC-P02 | KMS JIT: pacote de conhecimento entregue ao abrir tarefa | Entrega automática sem busca manual, com precedentes/contrato/risco | Não especificado |
+| GCC-P02 | KMS JIT: síntese de pacote de conhecimento sob requisição explícita (sem disparo automático — nenhum mecanismo de evento de abertura de tarefa existe hoje em GenWorkflow/GenCore, medido em 2026-11-21) | Pacote com precedentes/contrato/decisão passada/risco/próximos passos, com citações rastreáveis a GCC-P01 | **Draft** (`docs/specs/packages/GCC-P02-sintese-pacote-jit-sob-requisicao.md`), sem código |
 | GCC-P03 | 4 fontes de informação nova (Internet, LLM/MicroLLM, Integration APIs, Agent Crawlers) | Toda informação externa marcada `is_external`, validada por HITL antes de uso | Não especificado |
 | GCC-P04 | HITL e persistência de volta no GenAKLmm | Conhecimento novo só persiste após HITL e Govern, com proveniência da conversa | Não especificado; depende do contrato Ingest→Govern do GenAKLmm |
 | GCC-P05 | UI/UX completa (Mesa de Luz, multi-plataforma) | Mockup aprovado + aceite visual medido | Não especificado; bloqueado por consulta a especialistas |
