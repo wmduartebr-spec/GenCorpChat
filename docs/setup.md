@@ -50,3 +50,14 @@ As decisões duráveis deste projeto estão nos documentos versionados e no mani
 ## Pending work and next delivery
 
 Validar o conteúdo com o responsável pelo produto e então elaborar o plano técnico de implementação, mantendo fontes integrais, decisões vinculantes e evidências separadas.
+
+## Addendum — 2026-11-19
+
+Sessão de especificação (skill `arquiteto-produtos-mind`), disparada pelo owner com o documento `GenAKLmm-GenCorpChat-GenDecisions-Documento-Final-V3.docx` (`~/Downloads/`).
+
+- **Fonte nova capturada:** `docs/sources/genaklmm-corpchat-decisions-v3/` (manifesto próprio, adoção parcial — [`DP-001`](decisoes/DP-001-adocao-parcial-documento-v3.md)).
+- **Decisões de produto registradas:** [`DP-001`](decisoes/DP-001-adocao-parcial-documento-v3.md), [`DP-002`](decisoes/DP-002-escopo-sdd-visao-completa-fatia-v1.md), [`DP-003`](decisoes/DP-003-gen-mindchat-incorporado-sem-produto-proprio.md).
+- **Medição reproduzida nesta sessão:** `git worktree add --detach /tmp/gcc_verify_p01 feature/gencorpchat-v0.1.0` (SHA `e1b1f62d3b1d36d854e1ea247c04f1e36f88f125`) → `python3 -m pytest -q` → `10 passed`; `python3 -m compileall -q .` → OK. Worktree removido após a medição.
+- **Correção dos documentos de domínio:** `PRODUCT.md`, `docs/specs/gencorpchat.md` e `docs/architecture.md` foram corrigidos (não só complementados) porque afirmavam "nenhuma implementação" quando já existia implementação homologada em branch local não publicada.
+- **Pacote SpecDD novo:** `docs/specs/packages/GCC-P01-nucleo-retrieve-governado.md`, formalizando retroativamente o que já está construído e homologado.
+- **Não feito nesta sessão:** pedido formal de homologação rasa da nova especificação (exige modelo diferente do arquiteto, par de agent-bridge escolhido pelo owner); publicação da branch `feature/gencorpchat-v0.1.0` em remoto; qualquer código de produto (o arquiteto não escreve código de produto).
