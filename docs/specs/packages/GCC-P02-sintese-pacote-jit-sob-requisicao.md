@@ -101,7 +101,7 @@ Reversão: não se aplica — nenhum código existe para reverter. Definição d
 
 ## 13. Decisões abertas
 
-- Mecanismo de disparo automático por evento de abertura de tarefa — não existe hoje em nenhum repositório Gen\* (GenWorkflow, GenCore). Decisão do owner: construir em GenWorkflow, expor como chamada explícita de um app externo (sem evento nenhum), ou esperar outro sistema. Enquanto não decidido, este pacote cobre só a chamada explícita (seções 1–2).
+- Mecanismo de disparo automático por evento de abertura de tarefa — **decidido**: adiado ([DP-004](../decisoes/DP-004-disparo-automatico-jit-adiado.md), 2026-11-21). Este pacote cobre só a chamada explícita (seções 1–2); nenhuma infraestrutura de evento é construída agora.
 - Formato de entrega final por canal (e-mail, proposta, slide, checklist — "Passo 5" do documento-fonte) — fora de escopo deste pacote; candidato a revisão futura ou a GCC-P05 (UI/UX), a decidir.
 - Risco de inferência por agregação entre grupos (seção 9) — não investigado; candidato a consulta ao especialista de segurança antes da construção.
 - Pedido formal de homologação rasa desta spec — ainda não feito (esta spec acabou de ser escrita).
