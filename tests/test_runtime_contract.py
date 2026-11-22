@@ -171,3 +171,17 @@ def test_missing_request_id_fails_before_endpoint():
     assert response["status"] == "422 Unprocessable Entity"
     assert response["body"] == {"error": "MIND_CHAT_REQUEST_INVALID"}
     assert endpoint.calls == []
+
+
+def test_content_type_with_diverging_parameter_fails_before_endpoint():
+    endpoint = Endpoint()
+    app = GenCorpChatWSGI(endpoint)
+
+    response = _call(
+        app,
+        headers={"HTTP_X_REQUEST_ID": "req-1", "CONTENT_TYPE": "application/json; charset=utf-16"},
+    )
+
+    assert response["status"] == "422 Unprocessable Entity"
+    assert response["body"] == {"error": "MIND_CHAT_REQUEST_INVALID"}
+    assert endpoint.calls == []

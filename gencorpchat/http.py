@@ -128,7 +128,7 @@ class GenCorpChatWSGI:
 def _content_type(value: object) -> str | None:
     if not isinstance(value, str):
         return None
-    return value.split(";", 1)[0].strip().lower()
+    return value.strip().lower()
 
 
 def _valid_request_id(value: object) -> bool:
