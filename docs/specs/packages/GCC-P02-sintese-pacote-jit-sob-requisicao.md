@@ -6,7 +6,7 @@
 **Data:** 2026-11-21
 **SHA do baseline auditado:** não se aplica — nenhum código existe ainda para este pacote
 **Origem:** DP-001, DP-002
-**Dependências bloqueantes:** GCC-P01 (homologação rasa em andamento — três vereditos RETER recebidos (`5d33ebfd2152`, `f3b74842d628`, `b9c1a8c31271`) em 2026-11-21/22; hash corrente `05e467b174ec` ainda sem novo veredito; bug de código aberto em `gencorpchat/http.py:128-131`, ver seção 13 daquela spec); este pacote não avança para RED enquanto GCC-P01 não tiver veredito HOMOLOGAR para o hash corrente
+**Dependências bloqueantes:** GCC-P01 (quatro rodadas de homologação rasa: três RETER — `5d33ebfd2152`, `f3b74842d628`, `b9c1a8c31271` — e um HOMOLOGAR documental — `05e467b174ec`, 2026-11-22; owner autorizou e o bug de Content-Type foi **corrigido** no mesmo dia, commit `dc6b3fc`, nova revisão da spec gera hash corrente `38c993bfb035`, ainda sem veredito); este pacote não avança para RED enquanto GCC-P01 não tiver veredito HOMOLOGAR para o hash corrente **e** o commit do fix não tiver sido reverificado (deep ou ao menos rasa pós-fix)
 
 ## 1. Problema, contexto e objetivo
 
