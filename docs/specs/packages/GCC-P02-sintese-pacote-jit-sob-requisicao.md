@@ -6,7 +6,7 @@
 **Data:** 2026-11-21
 **SHA do baseline auditado:** não se aplica — nenhum código existe ainda para este pacote
 **Origem:** DP-001, DP-002
-**Dependências bloqueantes:** GCC-P01 (homologação rasa em andamento, hash `5d33ebfd2152`); este pacote não avança para RED enquanto GCC-P01 não tiver veredito HOMOLOGAR
+**Dependências bloqueantes:** GCC-P01 (homologação rasa em andamento — três vereditos RETER recebidos (`5d33ebfd2152`, `f3b74842d628`, `b9c1a8c31271`) em 2026-11-21/22; hash corrente `05e467b174ec` ainda sem novo veredito; bug de código aberto em `gencorpchat/http.py:128-131`, ver seção 13 daquela spec); este pacote não avança para RED enquanto GCC-P01 não tiver veredito HOMOLOGAR para o hash corrente
 
 ## 1. Problema, contexto e objetivo
 
@@ -33,38 +33,44 @@ GenCore0 e GenEvent-Fabric não se aplicam, pela mesma razão de GCC-P01 (`AGENT
 | Categorização dos resultados nos cinco grupos do documento-fonte | GenCorpChat (este pacote) | novo; ver requisitos seção 4 |
 | Disparo automático por evento de abertura de tarefa | nenhum dono ainda | não existe no ecossistema Gen\* hoje (seção 13); não especificado, não inventado |
 
-| Pronto para container | Atende | Justificativa |
-|---|---|---|
-| Stateless (estado em store externo) | sim | por desenho, cada chamada depende só do contexto de tarefa recebido na própria requisição; nenhum estado entre chamadas é previsto — não medido porque o código ainda não existe |
-| Configuração por ambiente; segredos por referência | n/a | este pacote não terá segredo próprio; a composição do endpoint (GenCore/GenLLMGwy/GenAKLmm) continua sendo responsabilidade de GCC-P01, não deste pacote |
-| Um processo por responsabilidade | sim | por desenho, uma responsabilidade (derivar buscas e categorizar respostas); não medido porque o código ainda não existe |
-| Health e readiness, encerramento gracioso | não | não há rota de health/readiness prevista neste pacote; herdaria a mesma lacuna já registrada em GCC-P01 |
-| Contrato versionado | não | nenhum campo de versão de contrato foi desenhado ainda para o payload de contexto de tarefa; gap a resolver na fase RED, não um "não se aplica" |
-| Idempotência nas operações com efeito | n/a | este pacote só lê/consulta (monta pacote a partir de buscas); não há operação com efeito — persistência é GCC-P04 |
-| Imagem mínima e versão pinada | não | não existe Dockerfile nem código para empacotar ainda |
-| Sem dependência de host | sim | por desenho, este pacote só chama o endpoint de GCC-P01 (que já não tem dependência de host, confirmado); a verificar de novo quando o código existir |
+| Pronto para container | Atende | Justificativa | Comando de verificação (planejado; arquivo ainda não existe) |
+|---|---|---|---|
+| Stateless (estado em store externo) | sim | por desenho, cada chamada depende só do contexto de tarefa recebido na própria requisição; nenhum estado entre chamadas é previsto — não medido porque o código ainda não existe | `grep -n "self\._" gencorpchat/jit_package.py` → esperado só atribuições dentro de `__init__`, nenhuma fora dele (mesmo padrão de verificação de `GCC-P01-nucleo-retrieve-governado.md` seção 3) |
+| Configuração por ambiente; segredos por referência | n/a | este pacote não terá segredo próprio; a composição do endpoint (GenCore/GenLLMGwy/GenAKLmm) continua sendo responsabilidade de GCC-P01, não deste pacote | `grep -rn "os\.environ\|os\.getenv" gencorpchat/jit_package.py` → esperado vazio |
+| Um processo por responsabilidade | sim | por desenho, uma responsabilidade (derivar buscas e categorizar respostas); não medido porque o código ainda não existe | `grep -n "^class \|^def " gencorpchat/jit_package.py` → esperado só as classes/funções de derivação e categorização, nenhuma segunda responsabilidade |
+| Health e readiness, encerramento gracioso | não | não há rota de health/readiness prevista neste pacote; herdaria a mesma lacuna já registrada em GCC-P01 | `grep -rniE "health|readiness" gencorpchat/jit_package.py` → esperado vazio (gap declarado, não teste de ausência de bug) |
+| Contrato versionado | não | nenhum campo de versão de contrato foi desenhado ainda para o payload de contexto de tarefa; gap a resolver na fase RED, não um "não se aplica" | `grep -n "schema_version" gencorpchat/jit_package.py` → esperado vazio até a fase RED decidir o campo |
+| Idempotência nas operações com efeito | n/a | este pacote só lê/consulta (monta pacote a partir de buscas); não há operação com efeito — persistência é GCC-P04 | não aplicável; nenhuma rota de escrita prevista (mesmo critério de GCC-P01-R-efeito) |
+| Imagem mínima e versão pinada | não | não existe Dockerfile nem código para empacotar ainda | `test -f Dockerfile && echo encontrado \|\| echo "nao encontrado"` → esperado `nao encontrado` até a construção |
+| Sem dependência de host | sim | por desenho, este pacote só chama o endpoint de GCC-P01 (que já não tem dependência de host, confirmado); a verificar de novo quando o código existir | `grep -rn "import socket\|import requests\|import httpx\|import subprocess\|import urllib" gencorpchat/jit_package.py` → esperado vazio |
 
 ## 4. Requisitos e aceite
 
+**Inspeção de estado (não é verificação de requisito):** `test -f tests/test_gcc_p02_jit_sob_requisicao.py && echo existe || echo "nao existe (draft)"` → esperado e reproduzido nesta sessão: `nao existe (draft)`. Isto só confirma que o pacote está em `draft`, como a spec já declara — **não verifica nenhum comportamento de nenhum requisito abaixo**. Achado de homologação rasa (hash `f3be7387f53d`, 2026-11-22): a revisão anterior apresentava esse mesmo comando como se fosse o "comando de verificação" de cada requisito, o que era enganoso — corrigido nesta revisão separando as duas coisas.
+
+Cada requisito abaixo declara, na coluna "Comando de verificação": o gate funcional como **PENDENTE** (não executável — nenhum código ou teste existe para este pacote), e o teste planejado para quando a fase RED começar.
+
 | ID | Requisito | Estados | Comando de verificação | Origem |
 |---|---|---|---|---|
-| GCC-P02-R01 | Contexto de tarefa válido (`tipo` em enum fechado — proposta, contrato, reunião, suporte —, `descricao` não vazia, `entidades` opcional) gera pelo menos uma busca governada via GCC-P01 | válido → pacote com ≥1 item | a escrever na fase RED deste pacote (nenhum código existe ainda) | DP-001 |
-| GCC-P02-R02 | Contexto de tarefa inválido (tipo fora do enum, descrição vazia) falha antes de qualquer busca | inválido → 422, nenhuma chamada a GCC-P01 | a escrever na fase RED deste pacote | DP-001 |
-| GCC-P02-R03 | Cada busca derivada herda o mesmo contexto de autenticação/tenant da requisição original, sem elevar nem reduzir clearance | válido | a escrever na fase RED deste pacote | DP-001 |
-| GCC-P02-R04 | Resultado de cada busca é categorizado em exatamente um dos cinco grupos (precedentes, contrato, decisão passada, risco, próximos passos) ou em "não categorizado" — nunca descartado em silêncio | desconhecido → grupo "não categorizado", nunca descartado | a escrever na fase RED deste pacote | DP-001 |
-| GCC-P02-R05 | Falha de uma busca individual (GCC-P01 retorna 403/503) não derruba o pacote inteiro; o grupo correspondente vem marcado como indisponível, com os demais grupos entregues | indisponível (parcial) → 200 com grupo marcado, não 503 geral | a escrever na fase RED deste pacote | DP-001 |
-| GCC-P02-R06 | Toda citação do pacote final é rastreável até a resposta original de GCC-P01 que a originou, sem nova síntese que perca a citação | válido | a escrever na fase RED deste pacote | DP-001 |
+| GCC-P02-R01 | Contexto de tarefa válido (`tipo` em enum fechado — proposta, contrato, reunião, suporte —, `descricao` não vazia, `entidades` opcional) gera pelo menos uma busca governada via GCC-P01 | válido → pacote com ≥1 item | gate funcional: **PENDENTE** (sem código, não executável). Planejado para fase RED: `pytest tests/test_gcc_p02_jit_sob_requisicao.py::test_valid_task_context_generates_at_least_one_governed_search` | DP-001 |
+| GCC-P02-R02 | Contexto de tarefa inválido (tipo fora do enum, descrição vazia) falha antes de qualquer busca | inválido → 422, nenhuma chamada a GCC-P01 | gate funcional: **PENDENTE** (sem código, não executável). Planejado para fase RED: `pytest tests/test_gcc_p02_jit_sob_requisicao.py::test_invalid_task_context_fails_before_any_search` | DP-001 |
+| GCC-P02-R03 | Cada busca derivada herda o mesmo contexto de autenticação/tenant da requisição original, sem elevar nem reduzir clearance | válido | gate funcional: **PENDENTE** (sem código, não executável). Planejado para fase RED: `pytest tests/test_gcc_p02_jit_sob_requisicao.py::test_derived_searches_inherit_unmodified_auth_context` | DP-001 |
+| GCC-P02-R04 | Resultado de cada busca é categorizado em exatamente um dos cinco grupos (precedentes, contrato, decisão passada, risco, próximos passos) ou em "não categorizado" — nunca descartado em silêncio | desconhecido → grupo "não categorizado", nunca descartado | gate funcional: **PENDENTE** (sem código, não executável). Planejado para fase RED: `pytest tests/test_gcc_p02_jit_sob_requisicao.py::test_uncategorizable_result_is_marked_not_discarded` | DP-001 |
+| GCC-P02-R05 | Falha de uma busca individual: se GCC-P01 retorna 403 (negado por clearance), o grupo correspondente vem marcado como "negado (parcial)"; se retorna 503 (falha técnica), vem marcado como "indisponível". Em nenhum dos dois casos o pacote inteiro é derrubado — os demais grupos são entregues. Requisito corrigido nesta revisão para bater com os dois estados distintos da seção 5 (achado do parecer de homologação rasa, hash `d9ad65b46e23`, 2026-11-21: o texto anterior agrupava 403/503 como um único "indisponível", contradizendo a seção 5) | negado (parcial) [403] ou indisponível [503] → 200 com o grupo marcado conforme o caso, nunca 503 geral | gate funcional: **PENDENTE** (sem código, não executável). Planejado para fase RED: `pytest tests/test_gcc_p02_jit_sob_requisicao.py::test_individual_search_403_yields_negado_parcial_and_503_yields_indisponivel` | DP-001 |
+| GCC-P02-R06 | Toda citação do pacote final é rastreável até a resposta original de GCC-P01 que a originou, sem nova síntese que perca a citação | válido | gate funcional: **PENDENTE** (sem código, não executável). Planejado para fase RED: `pytest tests/test_gcc_p02_jit_sob_requisicao.py::test_package_citations_trace_back_to_originating_gcc_p01_response` | DP-001 |
 
-Nenhum requisito acima tem evidência GREEN ainda — este pacote está em especificação (estado draft), não em construção. "A escrever" significa: o teste e a implementação ainda não existem; este documento não antecipa resultado de teste que não foi rodado.
+Nenhum requisito acima tem evidência GREEN ainda — este pacote está em especificação (estado draft), não em construção. Declarar o gate funcional como PENDENTE (em vez de apresentar a inspeção de estado como se verificasse o requisito) é a correção desta revisão ao achado de homologação rasa, hash `f3be7387f53d`, 2026-11-22. Os nomes de teste planejados não são invocáveis hoje, declarado explicitamente — este documento não antecipa resultado de teste que não foi rodado.
 
 ## 5. Estados e regras de falha
 
 - ausente: contexto de tarefa sem o campo `descricao` (obrigatório) → 422, nenhuma busca disparada
+- inválido (descrição vazia): contexto de tarefa com `descricao: ""` (campo presente, mas vazio) → 422, nenhuma busca disparada — estado distinto de "ausente" (campo não presente); R02 já previa este caso no requisito, mas esta seção não o enumerava separadamente (achado do parecer de homologação rasa, hash `3de8a32bc958`, 2026-11-21)
 - desconhecido: resultado de uma busca individual não se encaixa claramente em nenhum dos cinco grupos do documento-fonte → categorizado como "não categorizado", nunca descartado em silêncio (R04)
 - inválido: `tipo` fora do enum fechado (proposta, contrato, reunião, suporte), ou `entidades` malformado (tipo errado, não lista) → 422, nenhuma busca disparada
 - vazio: todas as buscas derivadas retornam zero resultado governado (não é erro, é ausência real de conhecimento) → pacote devolvido com todos os grupos vazios e marcados "sem conhecimento encontrado", nunca inflado com conteúdo não citável
-- indisponível: uma ou mais buscas individuais falham (GCC-P01 responde 503) → pacote devolvido com os grupos disponíveis e os indisponíveis marcados explicitamente, nunca omitidos em silêncio
-- negado: GCC-P01 nega por clearance em todas as buscas derivadas → pacote inteiro negado, mesmo código de erro repassado, sem inferir conteúdo do que foi negado
+- indisponível: uma ou mais buscas individuais falham por erro técnico (GCC-P01 responde 503) → pacote devolvido com os grupos disponíveis e os indisponíveis marcados explicitamente, nunca omitidos em silêncio
+- negado (parcial): uma ou mais buscas derivadas são negadas por clearance (GCC-P01 responde 403) enquanto outras têm sucesso ou resultado vazio → pacote devolvido 200 com os grupos negados marcados explicitamente como negados (nunca como "indisponível" nem omitidos), demais grupos entregues normalmente — estado distinto de "negado" (abaixo, todas negadas) e de "indisponível" (falha técnica, não de autorização); faltava nesta enumeração (achado do parecer de homologação rasa, hash `3de8a32bc958`, 2026-11-21; R05 já previa "falha individual 403/503" sem distinguir os dois casos)
+- negado: GCC-P01 nega por clearance em **todas** as buscas derivadas → pacote inteiro negado, mesmo código de erro repassado, sem inferir conteúdo do que foi negado
 - zero: contexto de tarefa com `entidades: []` (lista vazia, não ausente) é válido — zero entidades conhecidas ainda gera a busca derivada do `tipo`/`descricao`, só sem filtro adicional por entidade
 
 Concorrência: as N buscas derivadas de um único contexto de tarefa podem ser feitas em paralelo ou em série — decisão técnica a tomar na construção, sem efeito no contrato (seção 4); nenhuma delas pode compartilhar estado mutável entre si. Rollback: não se aplica — nenhum código existe para reverter.
@@ -77,7 +83,7 @@ Não aplicável neste estado (draft) — nenhum cenário tem evidência GREEN po
 
 | Decisão | Origem | Análise |
 |---|---|---|
-| Escopar este pacote só à montagem sob requisição explícita, sem o disparo automático por evento de abertura de tarefa | DP-002 | Investigação de 2026-11-21 (seção 1) não encontrou nenhum mecanismo de evento real no ecossistema Gen\*; especificar o disparo automático agora exigiria inventar um sistema inexistente, violando a regra de nunca apresentar arquitetura planejada como implementação comprovada |
+| Escopar este pacote só à montagem sob requisição explícita, sem o disparo automático por evento de abertura de tarefa | DP-004 | Investigação de 2026-11-21 (seção 1) não encontrou nenhum mecanismo de evento real no ecossistema Gen\*; especificar o disparo automático agora exigiria inventar um sistema inexistente, violando a regra de nunca apresentar arquitetura planejada como implementação comprovada. Correção de atribuição (parecer de homologação rasa, hash `3de8a32bc958`, 2026-11-21): a decisão formal de adiar é da [`DP-004`](../decisoes/DP-004-disparo-automatico-jit-adiado.md), não da DP-002 (que só decide visão completa com construção fatiada) |
 
 ## 8. Licenciamento, perfil e seat
 
@@ -97,11 +103,11 @@ Não aplicável neste estado (draft) — a matriz de rastreabilidade por lane (S
 
 ## 12. Rollback e critério de saída
 
-Reversão: não se aplica — nenhum código existe para reverter. Definição de pronto para avançar este pacote de "draft" para a fase RED: homologação rasa desta spec com veredito HOMOLOGAR, e GCC-P01 já com veredito HOMOLOGAR (dependência bloqueante, cabeçalho).
+Reversão: não se aplica — nenhum código existe para reverter. Definição de pronto para avançar este pacote de "draft" para a fase RED, verificável por comando: (1) `python3 ~/.claude/skills/arquiteto-produtos-mind/scripts/lint_spec.py --hash docs/specs/packages/GCC-P02-sintese-pacote-jit-sob-requisicao.md` reproduz o hash registrado no pedido de homologação vigente **e** esse pedido tem veredito `HOMOLOGAR` registrado; (2) o mesmo comando sobre `docs/specs/packages/GCC-P01-nucleo-retrieve-governado.md` também reproduz hash com veredito `HOMOLOGAR` vigente (dependência bloqueante, cabeçalho). Comando sem coluna de verificação era o próprio achado do parecer de homologação rasa (hash `3de8a32bc958`, 2026-11-21); corrigido nesta revisão.
 
 ## 13. Decisões abertas
 
 - Mecanismo de disparo automático por evento de abertura de tarefa — **decidido**: adiado ([DP-004](../decisoes/DP-004-disparo-automatico-jit-adiado.md), 2026-11-21). Este pacote cobre só a chamada explícita (seções 1–2); nenhuma infraestrutura de evento é construída agora.
 - Formato de entrega final por canal (e-mail, proposta, slide, checklist — "Passo 5" do documento-fonte) — fora de escopo deste pacote; candidato a revisão futura ou a GCC-P05 (UI/UX), a decidir.
 - Risco de inferência por agregação entre grupos (seção 9) — não investigado; candidato a consulta ao especialista de segurança antes da construção.
-- Pedido formal de homologação rasa desta spec — ainda não feito (esta spec acabou de ser escrita).
+- Pedido formal de homologação rasa desta spec — **feito**, três rodadas até agora: (1) `pedido-homologacao-rasa-GCC-P02.md`, hash `3de8a32bc958` → **RETER** (atribuição de DP no §7, comandos de verificação ausentes, estados "descrição vazia"/"negado (parcial)" faltando — corrigidos); (2) `pedido-homologacao-rasa-GCC-P02-v2.md`, hash `d9ad65b46e23` → **RETER** de novo (R05 ainda contradizia a seção 5, e os "comandos" de §4 eram só nomes de teste sem invocador — corrigidos); (3) `pedido-homologacao-rasa-GCC-P02-v3.md`, hash `f3be7387f53d` → **RETER** de novo — achado: o comando de inspeção de estado (`test -f ...`) estava apresentado como se verificasse cada requisito, mas só confirma que o arquivo não existe, não comportamento nenhum. Corrigido nesta revisão: cada requisito agora declara o gate funcional explicitamente como **PENDENTE** (não executável, sem código), separado da inspeção de estado (que virou nota isolada antes da tabela). Nova rodada de homologação rasa exigida após o hash mudar com esta revisão.
