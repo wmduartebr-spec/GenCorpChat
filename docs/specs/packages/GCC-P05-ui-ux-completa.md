@@ -6,7 +6,7 @@
 **Data:** 2026-11-22
 **SHA do baseline auditado:** não se aplica — nenhum código existe ainda para este pacote; GCC-P01 hoje só expõe um shell HTML mínimo sem Mesa de Luz e sem jornada por perfil (confirmado por leitura de `GCC-P01-nucleo-retrieve-governado.md` §10)
 **Origem:** DP-001, DP-002, DP-006
-**Dependências bloqueantes:** GCC-P01 (mesma cadeia de homologação); GCC-P02 (pacote JIT a apresentar), GCC-P03 (as 4 fontes externas a apresentar na tela de lacuna) e GCC-P04 (decisão HITL e persistência a apresentar) — todos em `draft`, sem código; **e, de forma que nenhum dos outros quatro pacotes tem: a aprovação visual datada do owner sobre um mockup real (seção 10, campo Mockup) — bloqueio genuíno que este pacote não pode fechar por si só, detalhado em DP-006**. Este pacote não avança de "draft" para "pronta para RED" enquanto essa aprovação não existir; o restante da spec (jornada, estados, Mesa de Luz, acessibilidade, interação) está completo e pode ser revisado desde já.
+**Dependências bloqueantes:** GCC-P01 (mesma cadeia de homologação); GCC-P02 (pacote JIT a apresentar), GCC-P03 (as 4 fontes externas a apresentar na tela de lacuna) e GCC-P04 (decisão HITL e persistência a apresentar) — todos em `draft`, sem código. **Aprovação visual do mockup (DP-006) — satisfeita em 2026-11-24**: owner aprovou pelo link acessível, campo Mockup (seção 10) no formato exigido. Pendência remanescente: a homologação rasa ainda não conseguiu inspecionar o conteúdo visual do Artifact (ferramenta de navegação do homologador indisponível na rodada 2) — não é bloqueio de aprovação, é limitação de ferramenta do homologador, seção 13.
 
 ## 1. Problema, contexto e objetivo
 
