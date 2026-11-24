@@ -6,7 +6,7 @@
 **Data:** 2026-11-21
 **SHA do baseline auditado:** não se aplica — nenhum código existe ainda para este pacote
 **Origem:** DP-001, DP-002
-**Dependências bloqueantes:** GCC-P01 (quatro rodadas de homologação rasa: três RETER — `5d33ebfd2152`, `f3b74842d628`, `b9c1a8c31271` — e um HOMOLOGAR documental — `05e467b174ec`, 2026-11-22; owner autorizou e o bug de Content-Type foi **corrigido** no mesmo dia, commit `dc6b3fc`, nova revisão da spec gera hash corrente `38c993bfb035`, ainda sem veredito); este pacote não avança para RED enquanto GCC-P01 não tiver veredito HOMOLOGAR para o hash corrente **e** o commit do fix não tiver sido reverificado (deep ou ao menos rasa pós-fix)
+**Dependências bloqueantes:** GCC-P01 — **satisfeita**. Cinco rodadas de homologação rasa ao todo: três RETER (`5d33ebfd2152`, `f3b74842d628`, `b9c1a8c31271`), depois HOMOLOGAR documental (`05e467b174ec`, pré-fix) e, após o owner autorizar e o bug de Content-Type ser corrigido (commit `dc6b3fc`), **HOMOLOGAR para o hash corrente `38c993bfb035`**, com o homologador reproduzindo o próprio commit do fix (`dc6b3fc`: `422`/`endpoint_called: False`, contra `e1b1f62d...`: `200`/`True`) — as duas condições deste critério (HOMOLOGAR do hash corrente e fix reverificado no código) estão cumpridas. GenCore (resolver de identidade) segue não confirmado — isso bloqueia "pronto para container"/deploy real de GCC-P01, não a homologação de spec deste pacote
 
 ## 1. Problema, contexto e objetivo
 
