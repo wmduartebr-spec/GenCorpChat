@@ -52,6 +52,7 @@ class JITPackageBuilder:
             nome: {"state": None, "items": []} for nome, _ in _GRUPOS_FIXOS
         }
         uncategorized: list[dict[str, Any]] = []
+        estados_das_buscas: list[str] = []
         now = self._clock()
 
         for index, (query_text, grupo) in enumerate(queries):
@@ -60,9 +61,10 @@ class JITPackageBuilder:
             outcome = _run_single_search(
                 self._endpoint, payload, request_context, sub_request_id, now
             )
+            estados_das_buscas.append(outcome["state"])
             _record_outcome(groups, uncategorized, grupo, query_text, outcome)
 
-        if _every_group_denied(groups, uncategorized):
+        if estados_das_buscas and all(estado == "negado (parcial)" for estado in estados_das_buscas):
             return {"state": "negado", "error": "MIND_CHAT_DENIED"}
 
         for state in groups.values():
@@ -76,7 +78,7 @@ def _validated_task_context(task_context: Mapping[str, Any]) -> tuple[str, str, 
     if not isinstance(task_context, Mapping):
         raise InvalidTaskContext("contexto de tarefa deve ser um mapeamento")
     tipo = task_context.get("tipo")
-    if tipo not in _TIPOS_VALIDOS:
+    if not isinstance(tipo, str) or tipo not in _TIPOS_VALIDOS:
         raise InvalidTaskContext(f"tipo fora do enum fechado: use um de {sorted(_TIPOS_VALIDOS)}")
     descricao = task_context.get("descricao")
     if not isinstance(descricao, str) or not descricao:
@@ -137,8 +139,10 @@ def _record_outcome(
             "truncation": body.get("truncation"),
         }
     if grupo is None:
+        entry: dict[str, Any] = {"query": query_text, "state": outcome["state"]}
         if item is not None and outcome["state"] == "ok":
-            uncategorized.append(item)
+            entry.update(item)
+        uncategorized.append(entry)
         return
     slot = groups[grupo]
     _merge_group_state(slot, outcome["state"])
@@ -153,7 +157,3 @@ def _merge_group_state(slot: dict[str, Any], novo_estado: str) -> None:
     atual = slot["state"]
     if atual is None or _PRIORIDADE_ESTADO[novo_estado] > _PRIORIDADE_ESTADO.get(atual, -1):
         slot["state"] = novo_estado
-
-
-def _every_group_denied(groups: dict[str, dict[str, Any]], uncategorized: list[dict[str, Any]]) -> bool:
-    return all(slot["state"] == "negado (parcial)" for slot in groups.values()) and not uncategorized

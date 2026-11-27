@@ -195,3 +195,57 @@ def test_each_derived_search_gets_distinct_traceable_request_id():
     ids = [call["request_id"] for call in endpoint.calls]
     assert len(ids) == len(set(ids))
     assert all(rid.startswith("req-1") for rid in ids)
+
+
+def test_entity_search_failure_is_visible_not_silently_discarded():
+    def responder(payload, ctx, rid):
+        if "Fornecedor X" in payload["message"]:
+            return _denied_result()
+        return _ok_result()
+
+    endpoint = StubEndpoint(responder)
+    builder = JITPackageBuilder(endpoint, clock=_now)
+
+    package = builder.build(
+        _valid_context(entidades=["Fornecedor X"]),
+        request_context={"tenant_id": "t1"},
+        request_id="req-1",
+    )
+
+    assert len(package["uncategorized"]) == 1
+    assert package["uncategorized"][0]["state"] == "negado (parcial)"
+
+
+def test_mixed_denied_and_unavailable_does_not_yield_whole_package_denied():
+    def responder(payload, ctx, rid):
+        if "Fornecedor X" in payload["message"]:
+            return _unavailable_result()
+        return _denied_result()
+
+    endpoint = StubEndpoint(responder)
+    builder = JITPackageBuilder(endpoint, clock=_now)
+
+    package = builder.build(
+        _valid_context(entidades=["Fornecedor X"]),
+        request_context={"tenant_id": "t1"},
+        request_id="req-1",
+    )
+
+    assert package.get("state") != "negado"
+    for group in _FIXED_GROUPS:
+        assert package["groups"][group]["state"] == "negado (parcial)"
+    assert package["uncategorized"][0]["state"] == "indisponivel"
+
+
+def test_non_string_tipo_raises_invalid_task_context_not_typeerror():
+    endpoint = StubEndpoint(lambda payload, ctx, rid: _ok_result())
+    builder = JITPackageBuilder(endpoint, clock=_now)
+
+    with pytest.raises(InvalidTaskContext):
+        builder.build(
+            {"tipo": [], "descricao": "x", "entidades": []},
+            request_context={"tenant_id": "t1"},
+            request_id="req-1",
+        )
+
+    assert endpoint.calls == []
