@@ -108,7 +108,7 @@ Threat model consultado com `a11y-architect` e `ux-designer`, não medido (pacot
 
 ## 11. Rastreabilidade e evidência
 
-Não aplicável neste estado (draft) — mesma disciplina de GCC-P02-P04 §11. Os oito requisitos (GCC-P05-R01..R08) estão provados como especificação na seção 4; nenhum tem evidência de código, teste, auditoria visual ou homologação ainda.
+Não aplicável neste estado (draft) — mesma disciplina de GCC-P02-P04 §11. Os nove requisitos (GCC-P05-R01..R09) estão provados como especificação na seção 4; nenhum tem evidência de código, teste, auditoria visual ou homologação ainda.
 
 ## 12. Rollback e critério de saída
 
