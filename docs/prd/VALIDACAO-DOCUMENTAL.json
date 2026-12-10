@@ -1,0 +1,11 @@
+{
+  "requisitos": "RF originais e unidades legadas mapeados; existencia de destinos verificada",
+  "links_pendentes": [],
+  "sem_execucao": "Nenhum teste/runtime/commit/push/NAB",
+  "revisao_semantica_dirigida": {
+    "rf_consolidado_preservados": 10,
+    "requisitos_fonte_sem_duplicata": 56,
+    "evidencias_historicas_separadas": 0,
+    "limite": "checagem estrutural dirigida; nao certifica 100% de completude semantica ou UI, nem implementacao"
+  }
+}
